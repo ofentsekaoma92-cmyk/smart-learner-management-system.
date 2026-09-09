@@ -1,0 +1,132 @@
+classDiagram
+    class Institution {
+      +int institutionId
+      +string name
+      +string country
+      +string institutionType
+    }
+    class Campus {
+      +int campusId
+      +string name
+      +string city
+      +boolean isResidential
+    }
+    class Faculty {
+      +int facultyId
+      +string name
+    }
+    class Qualification {
+      +int qualificationId
+      +string name
+      +int nqfLevel
+      +int totalCredits
+    }
+    class Programme {
+      +int programmeId
+      +string name
+      +int durationYears
+    }
+    class Module {
+      +int moduleId
+      +string moduleCode
+      +string name
+      +int credits
+      +int semester
+    }
+    class Student {
+      +int studentId
+      +string studentNumber
+      +string firstName
+      +string lastName
+      +string email
+      +string status
+    }
+    class Enrolment {
+      +int enrolmentId
+      +int academicYear
+      +string status
+      +date enrolledDate
+    }
+    class Assessment {
+      +int assessmentId
+      +string title
+      +string assessmentType
+      +decimal weightPercent
+      +date dueDate
+    }
+    class Result {
+      +int resultId
+      +decimal score
+      +string grade
+      +datetime recordedDate
+    }
+    class TutoringSession {
+      +int sessionId
+      +datetime requestedDate
+      +datetime sessionDate
+      +string status
+      +string studentNote
+    }
+    class SupportRequest {
+      +int supportRequestId
+      +string subject
+      +string description
+      +string status
+      +boolean consentGiven
+    }
+    class Appointment {
+      +int appointmentId
+      +string serviceType
+      +datetime requestedDate
+      +datetime scheduledDate
+      +string status
+    }
+    class Activity {
+      +int activityId
+      +string activityType
+      +string name
+    }
+    class ActivityParticipation {
+      +int participationId
+      +string roleInActivity
+      +date startDate
+      +date endDate
+    }
+    class Achievement {
+      +int achievementId
+      +string achievementType
+      +string visibilityLevel
+      +date dateAwarded
+    }
+    class Notification {
+      +int notificationId
+      +string purpose
+      +string channel
+      +string status
+      +datetime createdDate
+    }
+
+    Institution "1" *-- "many" Campus
+    Campus "1" *-- "many" Faculty
+    Faculty "1" *-- "many" Qualification
+    Qualification "1" *-- "many" Programme
+    Programme "1" *-- "many" Module
+    Institution "1" --> "many" Student : registers
+    Qualification "1" --> "many" Student : chosen by
+    Student "1" *-- "many" Enrolment
+    Module "1" --> "many" Enrolment
+    Module "1" *-- "many" Assessment
+    Enrolment "1" *-- "many" Result
+    Assessment "1" --> "many" Result
+    Student "1" *-- "many" TutoringSession
+    Module "1" --> "many" TutoringSession
+    Student "1" *-- "many" SupportRequest
+    Student "1" *-- "many" Appointment
+    SupportRequest "0..1" --> "many" Appointment
+    Institution "1" *-- "many" Activity
+    Student "1" *-- "many" ActivityParticipation
+    Activity "1" --> "many" ActivityParticipation
+    Student "1" *-- "many" Achievement
+    Activity "0..1" --> "many" Achievement
+    Module "0..1" --> "many" Achievement
+    Student "1" *-- "many" Notification

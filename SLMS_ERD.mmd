@@ -1,0 +1,170 @@
+erDiagram
+    INSTITUTION ||--o{ CAMPUS : has
+    CAMPUS ||--o{ FACULTY : contains
+    FACULTY ||--o{ QUALIFICATION : offers
+    QUALIFICATION ||--o{ PROGRAMME : includes
+    PROGRAMME ||--o{ MODULE : contains
+    MODULE ||--o{ SUBJECT : covers
+    MODULE ||--o{ ASSESSMENT : has
+    MODULE ||--o{ MODULE : prerequisite
+    INSTITUTION ||--o{ STUDENT : registers
+    QUALIFICATION ||--o{ STUDENT : studies
+    STUDENT ||--o{ ENROLMENT : makes
+    MODULE ||--o{ ENROLMENT : receives
+    ENROLMENT ||--o{ RESULT : produces
+    ASSESSMENT ||--o{ RESULT : measured_by
+    STUDENT ||--o{ TUTORING_SESSION : requests
+    MODULE ||--o{ TUTORING_SESSION : concerns
+    SUPPORT_CATEGORY ||--o{ SUPPORT_REQUEST : classifies
+    STUDENT ||--o{ SUPPORT_REQUEST : submits
+    STUDENT ||--o{ APPOINTMENT : requests
+    SUPPORT_REQUEST o|--o{ APPOINTMENT : may_lead_to
+    INSTITUTION ||--o{ ACTIVITY : hosts
+    STUDENT ||--o{ ACTIVITY_PARTICIPATION : joins
+    ACTIVITY ||--o{ ACTIVITY_PARTICIPATION : has
+    STUDENT ||--o{ ACHIEVEMENT : earns
+    ACTIVITY o|--o{ ACHIEVEMENT : supports
+    MODULE o|--o{ ACHIEVEMENT : supports
+    STUDENT ||--o{ NOTIFICATION : receives
+
+    INSTITUTION {
+        int institution_id PK
+        varchar name UK
+        varchar country
+        varchar institution_type
+    }
+    CAMPUS {
+        int campus_id PK
+        int institution_id FK
+        varchar name
+        varchar city
+        boolean is_residential
+    }
+    FACULTY {
+        int faculty_id PK
+        int campus_id FK
+        varchar name
+    }
+    QUALIFICATION {
+        int qualification_id PK
+        int faculty_id FK
+        varchar name
+        smallint nqf_level
+        smallint total_credits
+    }
+    PROGRAMME {
+        int programme_id PK
+        int qualification_id FK
+        varchar name
+        smallint duration_years
+    }
+    MODULE {
+        int module_id PK
+        int programme_id FK
+        varchar module_code UK
+        varchar name
+        smallint credits
+        smallint semester
+        int prerequisite_module_id FK
+    }
+    SUBJECT {
+        int subject_id PK
+        int module_id FK
+        varchar name
+        varchar learning_outcome
+    }
+    ASSESSMENT {
+        int assessment_id PK
+        int module_id FK
+        varchar title
+        varchar assessment_type
+        numeric weight_percent
+        date due_date
+    }
+    STUDENT {
+        int student_id PK
+        int institution_id FK
+        int qualification_id FK
+        varchar student_number UK
+        varchar email UK
+        varchar first_name
+        varchar last_name
+        smallint enrolment_year
+        varchar status
+    }
+    ENROLMENT {
+        int enrolment_id PK
+        int student_id FK
+        int module_id FK
+        smallint academic_year
+        varchar status
+    }
+    RESULT {
+        int result_id PK
+        int enrolment_id FK
+        int assessment_id FK
+        numeric score
+        varchar grade
+        timestamptz recorded_date
+    }
+    TUTORING_SESSION {
+        int session_id PK
+        int student_id FK
+        int module_id FK
+        timestamptz requested_date
+        timestamptz session_date
+        varchar status
+    }
+    SUPPORT_CATEGORY {
+        int category_id PK
+        varchar name UK
+        boolean is_restricted
+    }
+    SUPPORT_REQUEST {
+        int support_request_id PK
+        int student_id FK
+        int category_id FK
+        varchar subject
+        varchar status
+        boolean consent_given
+    }
+    APPOINTMENT {
+        int appointment_id PK
+        int student_id FK
+        int support_request_id FK
+        varchar service_type
+        timestamptz requested_date
+        varchar status
+    }
+    ACTIVITY {
+        int activity_id PK
+        int institution_id FK
+        varchar activity_type
+        varchar name
+    }
+    ACTIVITY_PARTICIPATION {
+        int participation_id PK
+        int student_id FK
+        int activity_id FK
+        varchar role_in_activity
+        date start_date
+        date end_date
+    }
+    ACHIEVEMENT {
+        int achievement_id PK
+        int student_id FK
+        int activity_id FK
+        int module_id FK
+        varchar achievement_type
+        varchar visibility_level
+        date date_awarded
+    }
+    NOTIFICATION {
+        int notification_id PK
+        int student_id FK
+        varchar purpose
+        varchar channel
+        varchar status
+        timestamptz created_date
+    }
+    
